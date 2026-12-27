@@ -1,0 +1,84 @@
+/* The home page: a night sky with the live wheel, then today's panchang, the signs, every kind of tool and the festivals. */
+.aq-h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.25; letter-spacing: -.015em; }
+
+/* The night is the same in every theme: it is the site's own picture, not a surface. */
+.aq-night { --night-fg: #f5f1ff; --night-soft: #bdb3e6; --gold: #ffc94d; background: linear-gradient(180deg, #120c30, #231a5c 78%, #3a2a78); color: var(--night-fg); }
+.aq-hero { display: grid; gap: 1.5rem 3rem; align-items: center; padding-block: 2.5rem 2.75rem; }
+.aq-hero h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.9rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.aq-hero > div > p { margin: 1rem 0 1.75rem; max-width: 34rem; color: var(--night-soft); font-size: 1.125rem; line-height: 1.5; }
+@media (min-width: 960px) { .aq-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); padding-block: 3.25rem; } }
+.aq-night .qt-hero-search { border-color: transparent; box-shadow: 0 0 0 4px rgb(255 255 255 / .12); }
+.aq-night .qt-hero-search:focus { transform: none; box-shadow: 0 0 0 4px var(--gold); }
+.aq-night nav[aria-label="Your tools"] :is(span, a) { color: var(--night-soft); }
+.aq-night nav[aria-label="Your tools"] a:hover { color: var(--night-fg); }
+.aq-night nav[aria-label="Your tools"] p { justify-content: flex-start; }
+
+.aq-wheel { width: 100%; max-width: 27rem; margin-inline: auto; }
+.aq-wheel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.aq-wheel-wait { padding-bottom: 3.75rem; }
+.aq-ring { fill: none; stroke: rgb(255 255 255 / .26); }
+.aq-ring-soft { stroke: rgb(255 255 255 / .12); }
+.aq-tick { stroke: rgb(255 255 255 / .22); }
+.aq-sign, .aq-planet text { font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", "Apple Symbols", serif; text-anchor: middle; dominant-baseline: central; }
+.aq-sign { font-size: 19px; fill: var(--night-soft); transition: fill .2s; }
+.aq-sign[data-on="true"] { fill: var(--gold); }
+.aq-moon-dark { fill: #2f2566; }
+.aq-moon-lit { fill: #f7efd6; }
+.aq-planet { cursor: pointer; outline: none; animation: aq-rise .6s calc(var(--i) * 45ms) var(--ease-out) both; }
+.aq-planet circle { fill: transparent; transition: fill .15s; }
+.aq-planet path { fill: none; stroke: rgb(255 255 255 / .38); }
+.aq-planet text { font-size: 18px; fill: var(--night-fg); }
+.aq-planet[data-on="true"] circle { fill: var(--gold); }
+.aq-planet[data-on="true"] text { fill: #1d1550; }
+.aq-planet[data-on="true"] path { stroke: var(--gold); }
+.aq-planet:focus-visible circle { stroke: #fff; stroke-width: 2.5; }
+.aq-wheel figcaption { display: grid; min-height: 3rem; margin-top: .75rem; text-align: center; }
+.aq-wheel figcaption b { font-size: 1.125rem; }
+.aq-wheel figcaption span { color: var(--night-soft); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+@keyframes aq-rise { from { opacity: 0; } }
+
+/* The day as a line from sunrise to sunset. */
+.aq-today-wait { min-height: 19rem; }
+.aq-day { margin-top: 1.5rem; }
+.aq-day-line { position: relative; height: 1.25rem; border-radius: 999px; background: linear-gradient(90deg, #f6b26b, #ffe39a 50%, #ef8f6b); }
+.aq-day-line span { position: absolute; inset-block: 0; }
+.aq-day-line [data-last] { border-radius: 0 999px 999px 0; }
+.aq-day-line [data-kind="bad"] { background: #a3223a; }
+.aq-day-line [data-kind="good"] { background: #15764a; }
+.aq-day-line i { position: absolute; top: 50%; width: 1.75rem; height: 1.75rem; translate: -50% -50%; border: 4px solid var(--bg); border-radius: 50%; background: #b86200; }
+.aq-day-ends { display: flex; justify-content: space-between; margin-top: .5rem; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.aq-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
+@media (min-width: 900px) { .aq-facts { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.aq-facts dt { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .875rem; }
+.aq-facts [data-kind] dt::before { content: ""; width: .625rem; height: .625rem; border-radius: 3px; background: #a3223a; }
+.aq-facts [data-kind="good"] dt::before { background: #15764a; }
+.aq-facts dd { margin: .125rem 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.aq-facts small { display: block; margin-top: .125rem; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+
+/* The twelve signs, coloured by element: fire, earth, air, water. */
+.aq-signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: 1.25rem; }
+@media (min-width: 640px) { .aq-signs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .aq-signs { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.aq-signs a { --el: #c2321f; display: grid; justify-items: center; padding: .75rem .25rem; border-radius: 14px; text-align: center; background: color-mix(in srgb, var(--el) 9%, var(--surface)); transition: background-color .15s; }
+.aq-signs a[data-element="1"] { --el: #2f7d3b; }
+.aq-signs a[data-element="2"] { --el: #a86a00; }
+.aq-signs a[data-element="3"] { --el: #2460c4; }
+.aq-signs a:hover { background: color-mix(in srgb, var(--el) 20%, var(--surface)); }
+.aq-signs a:focus-visible { outline: 3px solid var(--el); outline-offset: 2px; }
+.aq-signs span { font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", "Apple Symbols", serif; font-size: 1.75rem; line-height: 1.2; color: color-mix(in srgb, var(--el) 80%, var(--fg)); }
+.aq-signs b { font-size: .8125rem; }
+.aq-signs small { color: var(--muted); font-size: .75rem; }
+
+.aq-index ul { margin-inline: -.5rem; }
+.aq-index { display: grid; gap: 2.75rem 1.5rem; padding-top: 3.5rem; }
+@media (min-width: 640px) { .aq-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .aq-index { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.aq-coming { display: grid; gap: .25rem 2rem; margin-top: 1rem; }
+@media (min-width: 640px) { .aq-coming { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .aq-coming { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.aq-coming li { display: flex; align-items: center; gap: 1rem; min-height: 4.25rem; }
+.aq-date { display: grid; flex: none; width: 3.25rem; text-align: center; color: var(--muted); font-size: .8125rem; }
+.aq-date b { color: var(--qt-accent); font-size: 1.625rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .aq-planet { animation: none; } }

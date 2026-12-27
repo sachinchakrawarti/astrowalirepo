@@ -1,0 +1,42 @@
+/* The loading placeholders of AstroQubit (AstroSkeleton.jsx). Colours come from the theme; on the home page's night they turn light. */
+.skeleton {
+  --sk: var(--surface-2); --sk-light: color-mix(in srgb, var(--qt-cyan) 24%, var(--surface-2));
+  background: linear-gradient(100deg, var(--sk) 38%, var(--sk-light) 50%, var(--sk) 62%) 0 0 / 250% 100%;
+  animation: sk-pass 1.8s linear infinite;
+}
+.aq-night .skeleton { --sk: rgb(255 255 255 / .1); --sk-light: rgb(255 201 77 / .32); }
+@keyframes sk-pass { from { background-position: 125% 0; } to { background-position: -42% 0; } }
+
+.sky {
+  --sky-line: var(--line-strong); --sky-ink: var(--muted); --sky-gold: var(--qt-accent); --sky-lit: #f3d98b; --sky-dark: #4a4270;
+  display: block; width: 100%; height: auto;
+}
+.aq-night .sky { --sky-line: rgb(255 255 255 / .22); --sky-ink: #bdb3e6; --sky-gold: #ffc94d; --sky-lit: #f7efd6; --sky-dark: #2f2566; }
+.sky-line { fill: none; stroke: var(--sky-line); }
+.sky-sign, .sky-dot { font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", "Apple Symbols", serif; }
+.sky-sign { font-size: 19px; text-anchor: middle; dominant-baseline: central; fill: var(--sky-ink); animation: sky-sign 4.8s calc(var(--i) * .4s) linear infinite; }
+.sky-planet { transform-origin: 200px 200px; animation: sky-round var(--s) linear infinite; }
+.sky-lit { fill: var(--sky-lit); }
+.sky-dark { fill: var(--sky-dark); translate: 30px 0; animation: sky-phase 6s ease-in-out infinite; }
+/* Planets go anticlockwise, as they do on the real wheel. */
+@keyframes sky-round { to { transform: rotate(-360deg); } }
+@keyframes sky-phase { from { translate: -92px 0; } to { translate: 92px 0; } }
+@keyframes sky-sign { 0%, 25%, 100% { fill: var(--sky-ink); } 8% { fill: var(--sky-gold); } }
+
+.sky-dot { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--muted); font-size: 1.05rem; line-height: 1; }
+
+.sky-tool { display: grid; gap: 1.75rem; align-items: center; }
+.sky-tool .sky { max-width: 15rem; margin-inline: auto; }
+@media (min-width: 640px) { .sky-tool { grid-template-columns: minmax(0, 1fr) 15rem; gap: 2.5rem; } }
+
+.sky-day { position: relative; height: 1.25rem; border-radius: 999px; }
+.sky-day i { position: absolute; top: 50%; left: 50%; width: 1.75rem; height: 1.75rem; translate: -50% -50%; border: 4px solid var(--bg); border-radius: 50%; background: var(--qt-cyan); animation: sky-day 4s ease-in-out infinite; }
+@keyframes sky-day { 0% { left: 3%; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: 97%; opacity: 0; } }
+
+.sky-rows { margin-top: 1rem; }
+.sky-rows > div { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; border-top: 1px solid var(--line); }
+
+/* A tool card that is not there yet: the same box as .qt-tool. */
+.sky-card { display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+
+@media (prefers-reduced-motion: reduce) { .skeleton, .sky *, .sky-day i { animation: none; } }

@@ -1,0 +1,23 @@
+// AstroQubit, a Worker of its own. Deploy: npm run deploy (prod), npm run deploy:dev. See README.md for the first setup.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "astroqubit-prod",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // The owner's settings, the daily counts and signed-in visitors' history. The tables create themselves. The site runs
+  // without it, on its default settings. Create the databases, then fill in their ids:
+  //   npx wrangler d1 create astroqubit-prod
+  // "d1_databases": [{ "binding": "DB", "database_name": "astroqubit-prod", "database_id": "" }],
+  "routes": [],
+  "env": {
+    "dev": {
+      "name": "astroqubit-dev",
+      "routes": [],
+      // "d1_databases": [{ "binding": "DB", "database_name": "astroqubit-dev", "database_id": "" }],
+      "vars": { "NEXT_PUBLIC_APP_ENV": "dev" }
+    }
+  }
+}
