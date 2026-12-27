@@ -8,6 +8,7 @@ import { PALM_TOOLS, PALM_SUBS } from "./qubit-tools-palm.js";
 import { HORO_TOOLS, HORO_SUBS, NUM_SUBS } from "./qubit-tools-horoscope.js";
 import { FAITH_TOOLS, FAITH_SUBS } from "./qubit-tools-faith.js";
 import { WORLD_TOOLS, WORLD_SUBS } from "./qubit-tools-world.js";
+import { MORE_TOOLS, MORE_SUBS } from "./qubit-tools-more.js";
 import { KIT_CATEGORIES } from "./qubit-tools-kit-cats.js";
 
 export const TOOL_CATEGORIES = [
@@ -21,6 +22,7 @@ export const TOOL_CATEGORIES = [
   { id: "vastu", label: "Vastu and feng shui", about: "Room directions, a home score, sleeping direction, the bagua map and your Kua number", icon: "home", tone: "#0f766e" },
   { id: "tarot", label: "Tarot", about: "Tarot readings with cards you turn over, a page for all 78 cards, a quiz and a memory game" },
   { id: "palmistry", label: "Palmistry", about: "Read your palm line by line, with a drawn hand that follows your answers, a photo tracer and a quiz" },
+  { id: "love-and-birthdays", label: "Love, names and birthdays", about: "Love and friendship percentages, FLAMES, your exact age and a birthday countdown", icon: "heart", tone: "#e11d48" },
   { id: "calendars", label: "Calendars", about: "Hijri and Hindu calendars, date converters and countdowns" },
   { id: "islamic", label: "Islamic tools", about: "Prayer times, Qibla, zakat, tasbih, the 99 names, duas and holidays" },
   { id: "hindu", label: "Hindu tools", about: "Hanuman Chalisa, mantras, japa mala, the Gita, puja lists and tithi dates", icon: "bell", tone: "#c2410c" },
@@ -29,7 +31,7 @@ export const TOOL_CATEGORIES = [
 ];
 
 // A group inside one kind of tool. Its tools carry `sub: "<id>"`, and the kind's page shows each group under its own heading.
-export const SUB_CATEGORIES = [...FAITH_SUBS, ...WORLD_SUBS, ...HORO_SUBS, ...CHART_SUBS, ...ASTRO_SUBS, ...NUM_SUBS, ...TAROT_SUBS, ...PALM_SUBS];
+export const SUB_CATEGORIES = [...FAITH_SUBS, ...WORLD_SUBS, ...HORO_SUBS, ...CHART_SUBS, ...ASTRO_SUBS, ...NUM_SUBS, ...TAROT_SUBS, ...PALM_SUBS, ...MORE_SUBS];
 export const subsIn = (cat) => SUB_CATEGORIES.filter((x) => x.cat === cat);
 
 export const QUBIT_TOOLS = [
@@ -62,6 +64,7 @@ export const QUBIT_TOOLS = [
   ...TAROT_TOOLS,
   ...PALM_TOOLS,
   ...ASTRO_TOOLS,
+  ...MORE_TOOLS,
 ];
 
 const BY_ID = new Map(QUBIT_TOOLS.map((t) => [t.id, t]));

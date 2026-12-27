@@ -19,6 +19,10 @@ const T = [
   ["yearly-horoscope", "horoscopes", "horo-now", "Yearly horoscope", "Any year for your sign, month by month, with Jupiter, Saturn and eclipses.", "trendingUp", "#b45309", "annual horoscope varshik rashifal year"],
   ["love-horoscope", "horoscopes", "horo-now", "Love horoscope", "Love and dating for your sign by day, week or month, from the Moon, Venus and Mars.", "heart", "#e11d48", "daily love horoscope romance prem rashifal"],
   ["finance-horoscope", "horoscopes", "horo-now", "Finance horoscope", "Money themes for your sign by day, week or month. For fun, not advice.", "dollar", "#15803d", "money horoscope career finance dhan rashifal"],
+  ["tomorrow-horoscope", "horoscopes", "horo-now", "Tomorrow's horoscope", "Tomorrow for your sign: the mood, the scores and the times that matter.", "arrowRight", "#0f766e", "kal ka rashifal next day horoscope tomorrow"],
+  ["yesterday-horoscope", "horoscopes", "horo-now", "Yesterday's horoscope", "Look back at yesterday's reading for your sign and see how well it fitted.", "clock", "#64748b", "bita hua kal rashifal last day horoscope"],
+  ["career-horoscope", "horoscopes", "horo-now", "Career horoscope", "Work themes for your sign by day, week or month, from the Moon, the Sun, Mars and Saturn.", "briefcase", "#0369a1", "job work business horoscope naukri career rashifal"],
+  ["health-horoscope", "horoscopes", "horo-now", "Health horoscope", "Rest, energy and mood for your sign by day, week or month. For fun, not medical advice.", "activity", "#16a34a", "wellness fitness energy swasthya rashifal"],
   ["new-year-horoscope", "horoscopes", "horo-year", (y) => `Horoscope ${y}`, (y) => `What ${y} brings for your sign, month by month, with a line for all twelve signs.`, "sparkles", "#6d28d9", "new year horoscope rashifal 2027 2028 next year prediction"],
   ["new-year-chinese-horoscope", "horoscopes", "horo-year", (y) => `Chinese horoscope ${y}`, (y) => `How your animal gets on with ${y}, month by month, and all twelve animals side by side.`, "flame", "#dc2626", "chinese new year zodiac animal forecast 2027 2028 goat"],
   ["planetary-transits-this-year", "horoscopes", "horo-year", (y) => `Planetary transits ${y}`, (y) => `Every sign change, retrograde and eclipse of ${y}, with the house for your sign.`, "refresh", "#0369a1", "gochar 2027 2028 jupiter saturn transit guru gochar shani gochar rahu ketu dates"],
@@ -34,6 +38,6 @@ const T = [
   ["numerology-compatibility-calculator", "numerology", "num-tools", "Numerology compatibility calculator", "Compare two birthdays by life path and birth number.", "heart", "#e11d48", "love match date of birth couple marriage ank milan"],
 ];
 export const HORO_TOOLS = T.map(([id, cat, sub, name, about, icon, tone, keywords]) => ({ id, cat, ...(sub ? { sub } : {}), get name() { return typeof name === "function" ? name(focusYear()) : name; }, get about() { return typeof about === "function" ? about(focusYear()) : about; }, icon, tone, keywords }));
-export const HORO_PAGES = ["daily-horoscope", "weekly-horoscope", "monthly-horoscope", "yearly-horoscope", "love-horoscope", "finance-horoscope", "new-year-horoscope"];
+export const HORO_PAGES = ["daily-horoscope", "weekly-horoscope", "monthly-horoscope", "yearly-horoscope", "love-horoscope", "finance-horoscope", "new-year-horoscope", "tomorrow-horoscope", "yesterday-horoscope", "career-horoscope", "health-horoscope"];
 export const YEAR_PAGES = ["new-year-chinese-horoscope", "planetary-transits-this-year", "new-year-numerology"];
 export const CHECK_PAGES = ["mobile-number-numerology", "vehicle-number-numerology", "house-number-numerology", "business-name-numerology"];

@@ -15,7 +15,7 @@ const P = await import("../src/tools/palm/palm-tools.jsx");
 const html = (C, p) => renderToString(React.createElement(C, p));
 
 describe("the Palmistry kind", () => {
-  it("has 22 tools in four groups", () => { expect(subsIn("palmistry").map((s) => toolsIn("palmistry").filter((t) => t.sub === s.id).length)).toEqual([4, 10, 6, 2]); });
+  it("has 23 tools in five groups", () => { expect(subsIn("palmistry").map((s) => toolsIn("palmistry").filter((t) => t.sub === s.id).length)).toEqual([4, 10, 6, 2, 1]); });
   it("opens every screen", () => {
     expect([...PALM_LINE_IDS].sort()).toEqual(Object.keys(READERS).sort());
     for (const id of PALM_LINE_IDS) expect(html(P.LineReading, { id }), id).toContain("Where to look");

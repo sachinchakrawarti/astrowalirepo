@@ -12,13 +12,16 @@ import { CHINA } from "@/lib/qubit/charts-china.js";
 import { MATRIX } from "@/lib/qubit/destiny-matrix.js";
 import { YEARLY } from "@/lib/qubit/charts-year.js";
 import { PANCHANG_DATES } from "@/lib/qubit/panchang-day.js";
+import { BIRTHDAYS } from "@/lib/qubit/birthdays.js";
+import { DAY_PARTS } from "@/lib/qubit/day-parts.js";
 import { focusYear } from "@/lib/qubit/horoscope.js";
 import { Kundli, Star, Wheel } from "./chart-plots.jsx";
 import { TarotFan } from "../tarot/TarotCard.jsx";
+import SavedPeople from "./SavedPeople.jsx";
 
 // One screen for every chart calculator. lib/qubit/charts-*.js says what each one asks for and works out the answer;
 // this file draws the form and the result. Birth details never leave this browser.
-export const CHARTS = { ...WEST, ...VEDIC, ...CHINA, ...MATRIX, ...YEARLY, ...PANCHANG_DATES };
+export const CHARTS = { ...WEST, ...VEDIC, ...CHINA, ...MATRIX, ...YEARLY, ...PANCHANG_DATES, ...BIRTHDAYS, ...DAY_PARTS };
 
 const two = (n) => String(n).padStart(2, "0"), iso = (p) => `${String(p.y).padStart(4, "0")}-${two(p.m)}-${two(p.d)}`;
 const readDate = (s, what = "date") => { const [y, m, d] = String(s).split("-").map(Number); if (!(y && m && d) || d > daysInMonth(y, m)) throw new Error(`Enter a full ${what}.`); if (y < 1800 || y > 2199) throw new Error("Use a year from 1800 to 2199."); return { y, m, d }; };
@@ -36,6 +39,7 @@ function Birth({ label, v, set }) {
       </div>
       <Toggle checked={v.unknown} onChange={(x) => set({ ...v, unknown: x })}>I do not know the time</Toggle>
       <PlacePicker place={v.at} onChange={(at) => set({ ...v, at })} />
+      <SavedPeople value={v} onPick={set} />
     </fieldset>
   );
 }

@@ -5,6 +5,7 @@ gem-astrology | Free navratna gemstone guide: planet, finger and weight | Free g
 festival-dates | Free festival date finder for any year, worked out | Free dates for every moving festival in any year from 2024 to 2040, worked out for your own city rather than copied from a list.
 faith-calendars | Free festival calendars by faith and year | Free year-by-year calendars of Hindu, Muslim, Christian, Sikh, Jewish, Jain, Buddhist and Parsi festivals, in the order they fall.
 rudraksha | Free rudraksha guide: every mukhi and its planet | Free guides to rudraksha beads from one mukhi to twenty-one, with the planet each answers to and how a bead is worn.
+panchang-cities | Free panchang by city: tithi and Rahu Kaal today | Free panchang for cities in India and abroad, from each city's own sunrise: tithi, nakshatra, Rahu Kaal, choghadiya and good times.
 prayer-times-cities | Free prayer times by city: fajr to isha today | Free prayer times for cities around the world, worked out from the Sun with the calculation method and Asr school you choose.
 `;
 
@@ -19,7 +20,9 @@ const year = [["Pick the year.", "Choose the city the dates are worked out for."
 const bead = [["Read what the bead stands for.", "See the planet it answers to.", "Follow the notes on wearing and caring for it."], [["How do I know a bead is real?", "A real bead sinks in water, has uneven natural lines, and its faces run unbroken from end to end. Rare beads are widely faked."], ["Which mukhi should I wear?", "Five mukhi is the usual one to start with. For anything else, ask someone who reads your chart."]]];
 const prayer = [["Check the date.", "Pick the calculation method and the Asr school you follow.", "Read the five prayer times."], [["Why do times differ from my mosque?", "Methods differ in the angle used for fajr and isha, and mosques round the times. Follow your local mosque where it differs."], ["Which method should I choose?", "The one your country or mosque uses. The page lists the common ones with a note on where each is used."]]];
 
-const KINDS = { festivalDate: dates, faithYear: year, rudraksha: bead, prayerCity: prayer, gemRatti: gems, gemGuide: gems };
+const panchang = [["Check the date.", "Read the five parts, the good times and the times to avoid.", "Copy the panchang, or pick another city."], [["Why is the panchang different in each city?", "Sunrise and sunset differ, and Rahu Kaal, choghadiya and the vaar are counted from them. A tithi ends at the same moment everywhere, shown in local time."], ["Which calendar does it follow?", "The sidereal zodiac with the Lahiri ayanamsa, the one used by most panchangs in India."]]];
+
+const KINDS = { panchangCity: panchang, festivalDate: dates, faithYear: year, rudraksha: bead, prayerCity: prayer, gemRatti: gems, gemGuide: gems };
 
 /** The steps and questions for a tool made from a list. */
 export function kitSeo(t) {

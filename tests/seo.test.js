@@ -13,7 +13,7 @@ describe("search copy", () => {
     expect(bad.map((t) => t.id)).toEqual([]);
   });
   it("gives every kind a heading, an intro and a search title", () => { for (const c of TOOL_CATEGORIES) { expect(CAT_SEO[c.id]?.intro, c.id).toBeTruthy(); expect(CAT_META[c.id]?.description, c.id).toBeTruthy(); } });
-  it("keeps the home page's line short enough to show", () => { const m = homeMeta(1842); expect(m.title.length).toBeLessThanOrEqual(65); expect(m.description.length).toBeLessThanOrEqual(200); });
+  it("keeps the home page's line short enough to show", () => { const m = homeMeta(1883); expect(m.title.length).toBeLessThanOrEqual(65); expect(m.description.length).toBeLessThanOrEqual(200); });
   it("never sends anyone to QubitTools or names it", () => {
     const text = JSON.stringify([homeJsonLd(), ...TOOL_CATEGORIES.map((c) => [CAT_SEO[c.id], CAT_META[c.id], categoryJsonLd(c, [])]), ...allTools().map((t) => [toolSeo(t), toolJsonLd(t, [])])]) + llmsText() + llmsFullText();
     expect(text).not.toMatch(/qubittools/i);

@@ -15,6 +15,7 @@ import { PALM_SEO } from "./tools-palm";
 import { HORO_SEO } from "./tools-horoscope";
 import { FAITH_SEO } from "./tools-faith";
 import { WORLD_SEO } from "./tools-world";
+import { MORE_SEO } from "./tools-more.js";
 import { homeMeta } from "./titles.js";
 import { KIT_CAT_SEO, kitSeo } from "./kits.js";
 
@@ -26,7 +27,7 @@ export const QT_OG_IMAGE = `${QT_ORIGIN}${QT_ICONS}/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
 export const CONTENT_UPDATED = "2026-12-27";
 
-const TOOL_SEO = { ...CORE_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...WORLD_SEO };
+const TOOL_SEO = { ...CORE_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...WORLD_SEO, ...MORE_SEO };
 
 export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
 
@@ -43,6 +44,7 @@ export const CAT_SEO = {
   vastu: { title: "Vastu and feng shui: rooms, directions and the bagua map", intro: "See which direction tradition gives to each room, score your home, turn the bed, lay the bagua over a room and find your Kua number. Old customs of home design, with light, air and safety first." },
   tarot: { title: "Tarot online: card readings, card of the day and all 78 meanings", intro: "Shuffle the deck, turn over your cards and read them: love, career, yes or no, the week or the year ahead. Then meet all 78 cards one by one, or learn them with a quiz and a memory game." },
   palmistry: { title: "Palmistry: palm reader and guide to the lines of the hand", intro: "Look at your own hand and pick what you see: the drawn palm follows along and your reading builds as you go. Take it line by line, check your hand shape, fingers and mounts, trace a photo or try the quiz." },
+  "love-and-birthdays": { title: "Love, names and birthdays: games for two and age tools", intro: "Put two names in and see what the old letter games say, with the counting written out. Then work out your exact age, the day you were born on and how long it is until your birthday." },
   calendars: { title: "Calendars: Hijri, Hindu calendar and date converters", intro: "Today's Hijri date, a Hindu calendar with festivals, conversions between calendars. The daily panchang has a section of its own." },
   islamic: { title: "Islamic tools: prayer times, Ramadan timetable, Qibla and zakat", intro: "Prayer times for any place and method, a printable Ramadan timetable, the Qibla direction, a zakat calculator, a tasbih counter, the 99 names, daily duas and the holidays of any year." },
   hindu: { title: "Hindu tools: Hanuman Chalisa, mantras, Gita and puja lists", intro: "Read the Hanuman Chalisa with its meaning, count your japa, take a verse of the Gita each day, and find tithi birthdays, puja lists, fasting food and names. The panchang and calendars have sections of their own." },

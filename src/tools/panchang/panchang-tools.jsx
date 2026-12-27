@@ -33,11 +33,12 @@ function Rows({ list, now, tz, title, sub }) {
 }
 const Facts = ({ rows }) => <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">{rows.filter(Boolean).map(([k, v]) => <div key={k} className="flex flex-wrap justify-between gap-x-4 border-b border-[var(--line)] pb-1.5"><dt className="text-muted">{k}</dt><dd className="text-end font-semibold tabular-nums">{v}</dd></div>)}</dl>;
 
-export function PanchangToday({ id }) {
-  const [view, shift] = PAGES[id], [at, setAt] = useState(PLACES[0]), [now, setNow] = useState(() => new Date()), [pick, setPick] = useState(null);
-  useEffect(() => { let p; try { p = JSON.parse(localStorage.getItem(KEY)); } catch { /* nothing kept */ } if (p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && p.tz) setAt(p); else { try { setAt(defaultPlaceFor(Intl.DateTimeFormat().resolvedOptions().timeZone)); } catch { /* keep New Delhi */ } } }, []);
+/** `city` is the id of a place in calendars.js: the page of one city opens there and leaves the visitor's own place alone. */
+export function PanchangToday({ id, city }) {
+  const [view, shift] = PAGES[id], [at, setAt] = useState(() => PLACES.find((p) => p.id === city) || PLACES[0]), [now, setNow] = useState(() => new Date()), [pick, setPick] = useState(null);
+  useEffect(() => { if (city) return; let p; try { p = JSON.parse(localStorage.getItem(KEY)); } catch { /* nothing kept */ } if (p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && p.tz) setAt(p); else { try { setAt(defaultPlaceFor(Intl.DateTimeFormat().resolvedOptions().timeZone)); } catch { /* keep New Delhi */ } } }, [city]);
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
-  const place = (p) => { setAt(p); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* not kept */ } };
+  const place = (p) => { setAt(p); if (city) return; try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* not kept */ } };
   const lp = localParts(now, at.tz), today = iso({ y: lp.y, m: lp.m, d: lp.d }), day = pick || iso(add({ y: lp.y, m: lp.m, d: lp.d }, shift));
   const res = useMemo(() => { const [y, m, d] = day.split("-").map(Number); if (!(y >= 1900 && y <= 2100 && m && d)) return { error: "Pick a date from 1900 to 2100." }; try { const w = Array.from({ length: 7 }, (_, i) => { const q = add({ y, m, d }, i); return { q, ...dayTimes(q, at) }; }); return { d: { y, m, d }, p: panchangDay({ y, m, d }, at), week: w }; } catch (e) { return { error: String(e.message || e) }; } }, [day, at]);
   const { p, week } = res, tz = at.tz, t = p && now >= p.rise && now < p.next ? now : null, ref = t || p?.rise, R = (r) => `${clock(r.from, tz)} to ${clock(r.to, tz)}`, date = p && dayText(p.rise, tz);

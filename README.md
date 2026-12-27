@@ -1,6 +1,6 @@
 # AstroQubit
 
-Panchang, birth charts, horoscopes, numerology, tarot, palmistry, vastu and festival dates: 1,842 tools that run in the
+Panchang, birth charts, horoscopes, numerology, tarot, palmistry, vastu and festival dates: 1,883 tools that run in the
 browser. Made to be served at https://astroqubit.bookqubit.com. A Next.js app on a Cloudflare Worker.
 
 The tools used to be the Astro section of QubitTools (`toolswalirepo`). Their addresses kept their names, so

@@ -14,7 +14,8 @@ import { ZODIAC } from "@/lib/qubit/astro.js";
 
 const GLYPH = [..."♈♉♊♋♌♍♎♏♐♑♒♓"], TONE = ["#dc2626", "#15803d", "#b45309", "#1d4ed8"], AREA = { love: ["heart", "#e11d48"], money: ["dollar", "#15803d"], work: ["briefcase", "#0369a1"], mood: ["star", "#d97706"] };
 const FUN = "Astrology is a tradition for reflection and fun, not a science. Do not base health, money or legal decisions on it.";
-const PAGES = { "daily-horoscope": ["day", null], "weekly-horoscope": ["week", null], "monthly-horoscope": ["month", null], "yearly-horoscope": ["year", null], "new-year-horoscope": ["year", null], "love-horoscope": ["day", "love"], "finance-horoscope": ["day", "money"] };
+const PAGES = { "daily-horoscope": ["day", null], "weekly-horoscope": ["week", null], "monthly-horoscope": ["month", null], "yearly-horoscope": ["year", null], "new-year-horoscope": ["year", null], "love-horoscope": ["day", "love"], "finance-horoscope": ["day", "money"], "career-horoscope": ["day", "work"], "health-horoscope": ["day", "health"], "tomorrow-horoscope": ["day", null, 1], "yesterday-horoscope": ["day", null, -1] };
+const plusDays = (d, n) => new Date(Date.UTC(d.y, d.m - 1, d.d + n)).toISOString().slice(0, 10);
 const two = (n) => String(n).padStart(2, "0"), iso = (d) => `${d.y}-${two(d.m)}-${two(d.d)}`;
 const zone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; } };
 const KEY = "qt-sign";
@@ -27,9 +28,9 @@ function Rings({ scores }) {
 }
 
 export function Horoscope({ id }) {
-  const [period0, focus] = PAGES[id], ny = id === "new-year-horoscope", tz = useMemo(zone, []);
+  const [period0, focus, ahead = 0] = PAGES[id], ny = id === "new-year-horoscope", tz = useMemo(zone, []);
   const today = useMemo(() => { const p = localParts(new Date(), tz); return { y: p.y, m: p.m, d: p.d }; }, [tz]);
-  const [sign, setSign] = useState(0), [z, setZ] = useState("w"), [period, setPeriod] = useState(period0), [day, setDay] = useState(iso(today)), [yr, setYr] = useState(String(ny ? focusYear() : today.y)), [dob, setDob] = useState("");
+  const [sign, setSign] = useState(0), [z, setZ] = useState("w"), [period, setPeriod] = useState(period0), [day, setDay] = useState(() => plusDays(today, ahead)), [yr, setYr] = useState(String(ny ? focusYear() : today.y)), [dob, setDob] = useState("");
   useEffect(() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.sign >= 0 && s.sign < 12) { setSign(s.sign); if (s.z === "v") setZ("v"); } } catch { /* nothing kept */ } }, []);
   const keep = (s, y) => { setSign(s); setZ(y); try { localStorage.setItem(KEY, JSON.stringify({ sign: s, z: y })); } catch { /* not kept */ } };
   const d = useMemo(() => { if (period === "year") { const y = Number(yr); return y >= 1900 && y <= 2150 ? { y, m: 1, d: 1 } : null; } const [y, m, dd] = day.split("-").map(Number); return y >= 1900 && y <= 2150 && m && dd ? { y, m, d: dd } : null; }, [period, yr, day]);

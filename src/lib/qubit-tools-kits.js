@@ -8,6 +8,8 @@ import { PLACES } from "./qubit/calendars.js";
 import { KIT_CATEGORIES } from "./qubit-tools-kit-cats.js";
 
 const FESTIVAL_PAGES = 812;
+// The cities with a panchang page of their own.
+const PANCHANG_CITIES = new Set("delhi mumbai kolkata chennai bengaluru hyderabad ahmedabad pune jaipur lucknow bhopal jabalpur varanasi patna kathmandu dhaka dubai singapore london newyork toronto sydney kualalumpur".split(" "));
 
 // Nothing is built when this file is imported; see qubit-tools-all.js.
 let made = null;
@@ -35,6 +37,9 @@ function build() {
 
   // What each rudraksha bead stands for.
   for (const r of RUDRAKSHA) add("rudraksha", "mukhi", "By the number of faces", "rudraksha", `${r.mukhi} mukhi rudraksha`, `What a ${r.mukhi} mukhi rudraksha stands for, the planet it answers to, who wears it and how it is worn.`, { mukhi: r.mukhi }, "rudraksha mukhi benefits wear mantra planet", `${r.mukhi}-mukhi-rudraksha`);
+
+  // Today's panchang, city by city.
+  for (const place of PLACES.filter((x) => PANCHANG_CITIES.has(x.id))) { const city = place.name.split(",")[0]; add("panchang-cities", "cities", "Cities", "panchangCity", `Today's panchang in ${city}`, `Tithi, nakshatra, Rahu Kaal, choghadiya, sunrise and sunset in ${place.name}, today or on any day.`, { place: place.id }, "aaj ka panchang city today tithi rahu kaal", `panchang-in-${place.id}`); }
 
   // Today's prayer times, city by city.
   for (const place of PLACES) add("prayer-times-cities", "cities", "Cities", "prayerCity", `Prayer times in ${place.name.split(",")[0]}`, `Today's five prayer times for ${place.name}, with the calculation method and the school for Asr.`, { place: place.id }, "namaz salah time fajr dhuhr asr maghrib isha today", `prayer-times-in-${place.id}`);

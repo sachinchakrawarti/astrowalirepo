@@ -9,6 +9,7 @@ import { PALM_LINE_IDS } from "@/lib/qubit-tools-palm.js";
 import { CHECK_PAGES, HORO_PAGES, YEAR_PAGES } from "@/lib/qubit-tools-horoscope.js";
 import { PANCHANG_PAGES } from "@/lib/qubit-tools-faith.js";
 import { worldIds } from "@/lib/qubit-tools-world.js";
+import { MORE_CHART_IDS } from "@/lib/qubit-tools-more.js";
 
 // Which screen each tool opens. The code of a screen is fetched only when its page is opened.
 // ToolWait stands in while a tool's code loads: the rough shape of a tool, with a turning sky.
@@ -20,7 +21,7 @@ const pick = (loader, name) =>
 const ast = () => import("./astrology/astro-tools.jsx"), pages = () => import("./astrology/astro-pages.jsx"), charts = () => import("./astrology/chart-tools.jsx");
 const clt = () => import("./calendar/calendar-tools.jsx"), pan = () => import("./panchang/panchang-tools.jsx"), isl = () => import("./islamic/islamic-tools.jsx"), fth = () => import("./faith/faith-tools.jsx");
 const mys = () => import("./mystic/mystic-tools.jsx"), trt = () => import("./tarot/tarot-tools.jsx"), plm = () => import("./palm/palm-tools.jsx"), vas = () => import("./vastu/vastu-tools.jsx");
-const hor = () => import("./horoscope/horoscope-tools.jsx"), num = () => import("./numerology/num-tools.jsx"), qzt = () => import("./quiz/quiz-tools.jsx");
+const hor = () => import("./horoscope/horoscope-tools.jsx"), num = () => import("./numerology/num-tools.jsx"), qzt = () => import("./quiz/quiz-tools.jsx"), nms = () => import("./names/name-tools.jsx");
 
 const same = (ids, Tool) => Object.fromEntries(ids.map((id) => [id, Tool]));
 const Astro = pick(pages, "AstroPage"), Card = pick(trt, "TarotPage"), Chart = pick(charts, "ChartScreen");
@@ -29,7 +30,9 @@ const Beads = pick(fth, "BeadCounter"), Verse = pick(fth, "VerseOfDay"), Bell = 
 // First the screens that many tools share, then the tools with a screen of their own.
 const TOOLS = {
   ...Object.fromEntries(ASTRO_PAGES.map((p) => [p.id, p.kind.startsWith("t-") ? Card : Astro])),
-  ...same([...CHART_IDS, ...YEAR_PAGES], Chart),
+  ...same([...CHART_IDS, ...YEAR_PAGES, ...MORE_CHART_IDS], Chart),
+  ...same(["love-calculator", "friendship-calculator"], pick(nms, "NamePercent")), "flames-calculator": pick(nms, "Flames"), "name-compatibility-calculator": pick(nms, "NameMatch"),
+  "mole-meaning-map": pick(() => import("./names/MoleMap.jsx"), "default"), "kundli-yogas-list": pick(() => import("./names/YogaList.jsx"), "default"), "vedic-clock": pick(() => import("./panchang/VedicClock.jsx"), "default"),
   ...same(TAROT_READINGS, pick(trt, "SubjectReading")),
   ...same(HORO_PAGES, pick(hor, "Horoscope")),
   ...same(CHECK_PAGES, pick(num, "NumberCheck")),

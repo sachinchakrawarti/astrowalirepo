@@ -40,7 +40,7 @@ ruler | conversion surveying-and-maps clothing-sizes photography image sewing-an
 thermo | heating-and-cooling
 drop | water-and-plumbing
 dice | gaming
-love | love`;
+love | love love-and-birthdays`;
 const read = (s) => s.trim().split("\n").flatMap((l) => { const [scene, w] = l.split(" | "); return w.split(" ").map((x) => [x, scene]); });
 const byWord = read(WORDS), byCat = new Map(read(CATS));
 // Kinds whose own picture says more than a word in the name would.

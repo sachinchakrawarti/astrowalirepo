@@ -21,6 +21,7 @@ mayan-astrology | Free Mayan astrology: day sign, tone and Long Count | What is 
 vastu | Free vastu and feng shui tools: rooms, bed and bagua | Is the kitchen in the right corner? Free vastu room checker, home score, sleeping direction and bagua map.
 tarot | Free tarot readings: draw your cards and see what they say | Ask a question, shuffle and turn your cards. Free love, career and yes or no tarot, all 78 card meanings, a quiz and a memory game.
 palmistry | Free palm reading: what do the lines on your hand say? | Heart, head, life, fate and marriage lines. Free palm reading with a hand that follows your answers, a photo tracer and a quiz.
+love-and-birthdays | Free love calculator, FLAMES and age calculator | What do your two names say? Free love and friendship percentages, FLAMES and name match, plus your exact age and a birthday countdown.
 calendars | Free calendars: Hijri, Hindu and date converters | What is today in another calendar? Free Hijri dates, Hindu festivals and date converters.
 islamic | Free Islamic tools: prayer times, Qibla, Ramadan and zakat | Prayer times for any place, the Qibla direction, a Ramadan timetable, a zakat calculator and a tasbih counter, all free.
 hindu | Free Hindu tools: Hanuman Chalisa, mantras, Gita, japa | Chalisa with meaning, a japa mala of 108, a Gita verse each day, puja lists and tithi birthdays. Free, and made with care.

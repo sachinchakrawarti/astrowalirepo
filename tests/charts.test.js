@@ -13,6 +13,7 @@ import { CHART_TOOLS } from "../src/lib/qubit-tools-charts.js";
 
 vi.mock("@/tools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);
+const { MORE_CHART_IDS } = await import("../src/lib/qubit-tools-more.js");
 const { ChartScreen, CHARTS } = await import("../src/tools/astrology/chart-tools.jsx");
 
 const DELHI = { lat: 28.6139, lon: 77.209, tz: "Asia/Kolkata" };
@@ -86,8 +87,8 @@ describe("the Matrix of Destiny", () => {
 });
 
 describe("the chart screens", () => {
-  it("have one calculator for every listed tool", () => { expect(Object.keys(CHARTS).sort()).toEqual([...CHART_TOOLS.map((t) => t.id), ...YEAR_PAGES].sort()); expect(Object.keys({ ...WEST, ...VEDIC, ...CHINA, ...MATRIX, ...PANCHANG_DATES })).toHaveLength(CHART_TOOLS.length); });
-  it("draw a result for every tool, with no blanks", () => { for (const t of [...CHART_TOOLS, ...YEAR_PAGES.map((id) => ({ id }))]) { const h = renderToString(React.createElement(ChartScreen, { id: t.id })); expect(h, t.id).toContain("Copy result"); expect(h, t.id).not.toMatch(/NaN|undefined|\[object|>null/); } }, 60000);
+  it("have one calculator for every listed tool", () => { expect(Object.keys(CHARTS).sort()).toEqual([...CHART_TOOLS.map((t) => t.id), ...YEAR_PAGES, ...MORE_CHART_IDS].sort()); expect(Object.keys({ ...WEST, ...VEDIC, ...CHINA, ...MATRIX, ...PANCHANG_DATES })).toHaveLength(CHART_TOOLS.length); });
+  it("draw a result for every tool, with no blanks", () => { for (const t of [...CHART_TOOLS, ...[...YEAR_PAGES, ...MORE_CHART_IDS].map((id) => ({ id }))]) { const h = renderToString(React.createElement(ChartScreen, { id: t.id })); expect(h, t.id).toContain("Copy result"); expect(h, t.id).not.toMatch(/NaN|undefined|\[object|>null/); } }, 60000);
   it("work without a birth time, or say why not, for many people", () => {
     const field = (q) => (q.type === "place" ? DELHI : q.type === "date" ? today : q.type === "month" ? "2026-12" : q.def === "year" ? 2026 : q.type === "int" || q.type === "num" ? Number(q.def) : q.def);
     for (const [id, t] of Object.entries(CHARTS)) for (const [y, mo, d, hh, un] of [[1955, 2, 3, 23, false], [2001, 12, 31, 0, true], [1988, 2, 29, 12, false]]) {

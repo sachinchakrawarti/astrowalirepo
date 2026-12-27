@@ -15,9 +15,9 @@ import { POPULAR } from "@/components/site/popular.js";
 const PAGES = ["about", "account", "history", "login", "admin", "astro"];
 
 describe("the tools", () => {
-  it("holds every tool that came from QubitTools' Astro section", () => {
+  it("holds every tool", () => {
     expect(allTools()).toHaveLength(TOOL_TOTAL);
-    expect(TOOL_TOTAL).toBe(1842);
+    expect(TOOL_TOTAL).toBe(1883);
     const counts = {};
     for (const t of kitTools()) counts[t.cat] = (counts[t.cat] || 0) + 1;
     expect(counts).toEqual(KIT_COUNTS);
