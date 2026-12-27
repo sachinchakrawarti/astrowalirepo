@@ -7,8 +7,8 @@ import BackToTop from "@/customization/widgets/BackToTop";
 import SiteProvider from "@/components/site/site-context";
 import { getTheme, THEMES } from "@/lib/theme";
 import { forBrowser, noteId, siteSettings } from "@/lib/admin/site";
+import { BQ_HOME } from "@/lib/bookqubit";
 
-const MAIN = "https://www.bookqubit.com/en";
 
 // The frame of every page: the owner's announcement, the header, the page and the footer.
 export default async function Shell({ children }) {
@@ -19,10 +19,10 @@ export default async function Shell({ children }) {
       <a href="#main-content" className="skip-link">Skip to content</a>
       {note.on && seen !== noteId(note) && <SiteNotice key={noteId(note)} note={note} id={noteId(note)} />}
       <Suspense fallback={<div className="h-16 border-b border-[var(--line)]" />}>
-        <SiteHeader mainHref={MAIN} prefs={{ theme, themes: THEMES }} />
+        <SiteHeader mainHref={BQ_HOME} prefs={{ theme, themes: THEMES }} />
       </Suspense>
       <main id="main-content" className="min-w-0 flex-1">{children}</main>
-      <SiteFooter mainHref={MAIN} site={site} />
+      <SiteFooter mainHref={BQ_HOME} site={site} />
       <BackToTop app="astroqubit" />
     </SiteProvider>
   );

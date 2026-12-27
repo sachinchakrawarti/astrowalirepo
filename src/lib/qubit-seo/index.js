@@ -6,6 +6,7 @@ import { verbOf } from "../qubit/verb.js";
 import { TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { TOOL_TOTAL } from "@/lib/qubit-tools-count";
 import { QT_ORIGIN } from "./origin";
+import { BQ_ORIGIN } from "../bookqubit.js";
 import { CORE_SEO } from "./tools-core.js";
 import { ASTRO_SEO } from "./tools-astro";
 import { CHART_SEO } from "./tools-charts";
@@ -147,7 +148,7 @@ export function homeJsonLd() {
       {
         ...ORG_REF,
         logo: `${QT_ORIGIN}${QT_ICONS}/icon-512.png`,
-        parentOrganization: { "@type": "Organization", name: "BookQubit", url: "https://www.bookqubit.com" },
+        parentOrganization: { "@type": "Organization", name: "BookQubit", url: BQ_ORIGIN },
       },
       {
         "@type": "ItemList",

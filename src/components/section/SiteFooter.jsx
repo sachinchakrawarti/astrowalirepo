@@ -27,7 +27,7 @@ export default function SiteFooter({ mainHref, site }) {
         <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-6">
           <List id="ft-popular" label="Popular" items={popular.map((t) => [`/${t.id}`, t.name])} />
           {CAT_GROUPS.map((g) => <List key={g.id} id={`ft-${g.id}`} label={g.label} items={g.cats.map((c) => [`/${c.id}`, c.label])} />)}
-          <List id="ft-about" label="AstroQubit" items={[["/about", "About"], ["/history", "Your history"], ["https://qubittools.bookqubit.com", "QubitTools"], [mainHref, "BookQubit"]]} />
+          <List id="ft-about" label="AstroQubit" items={[["/about", "About"], ["/history", "Your history"], [`${mainHref}/qubittools`, "QubitTools"], [mainHref, "BookQubit"]]} />
         </div>
       </div>
       <div className="border-t border-[var(--line)]">

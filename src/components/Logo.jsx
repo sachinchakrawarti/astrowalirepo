@@ -10,6 +10,7 @@
 // The colours are fixed: a logo does not change with the theme. On the dev deployment every tile is red with yellow
 // shapes, so it is never mistaken for the live site.
 import { isDevEnv } from "@/lib/env";
+import { BQ_ORIGIN } from "@/lib/bookqubit";
 
 export const MARKS = {
   books: { name: "BookQubit", from: "#7a1fff", to: "#4a00ff" },
@@ -85,7 +86,7 @@ const PICTURES = { anime: "rounded-full", comics: "", chapters: "", prasang: "" 
 
 function Picture({ app, size, className = "", title, grey = false }) {
   // Their pictures are served by BookQubit.
-  const src = `https://www.bookqubit.com/icons/${app}/logo-${size > 48 ? 256 : size > 24 ? 128 : 64}.webp`;
+  const src = `${BQ_ORIGIN}/icons/${app}/logo-${size > 48 ? 256 : size > 24 ? 128 : 64}.webp`;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} width={size} height={size} alt={title || ""} aria-hidden={title ? undefined : true} decoding="async"

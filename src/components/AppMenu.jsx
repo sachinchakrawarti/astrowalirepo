@@ -51,8 +51,8 @@ const APPS = [
   { id: "academy", name: "BookQubit Academy", about: "Courses, coming soon", icon: "trophy", iconTone: "text-[#d97706]", nameTone: "text-[#d97706]", path: "academy" },
 ];
 
-// `current` is the app you are in; `hrefs` gives each app's address from here. The other apps are plain links, as each
-// has its own layout (and, live, its own address).
+// `current` is the app you are in; `hrefs` gives the addresses that are not on BookQubit. The other apps are plain links,
+// as each has its own layout.
 export default function AppMenu({ current, hrefs, onClose, className = "" }) {
   return (
     <div
@@ -71,7 +71,7 @@ export default function AppMenu({ current, hrefs, onClose, className = "" }) {
         return app.id === current ? (
           <Link
             key={app.id}
-            href={menuHref(app, current, hrefs)}
+            href={menuHref(app, hrefs)}
             prefetch={false}
             onClick={onClose}
             className="menu-item !gap-2.5 !px-2 !py-1.5"
@@ -82,7 +82,7 @@ export default function AppMenu({ current, hrefs, onClose, className = "" }) {
         ) : (
           <a
             key={app.id}
-            href={menuHref(app, current, hrefs)}
+            href={menuHref(app, hrefs)}
             onClick={onClose}
             className="menu-item !gap-2.5 !px-2 !py-1.5"
           >
