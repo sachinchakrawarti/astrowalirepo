@@ -34,6 +34,7 @@ export function visitor(request, cf, env) {
     ip: h.get("cf-connecting-ip") || (h.get("x-forwarded-for") || "").split(",")[0].trim() || "",
     country: c.country || h.get("cf-ipcountry") || "",
     region: c.region || "", city: c.city || "", timezone: c.timezone || "",
+    latitude: c.latitude || "", longitude: c.longitude || "",
     asn: c.asn || "", org: c.asOrganization || "", colo: c.colo || "",
     protocol: c.httpProtocol || "", tls: c.tlsVersion || "",
     known: Boolean(cf),

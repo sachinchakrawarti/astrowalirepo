@@ -45,6 +45,20 @@ export function ToolWait() {
   );
 }
 
+/** The visitor's place, the reading for their sign, and the twelve signs to pick from. */
+export const MyDayWait = () => (
+  <div className="aq-my" aria-hidden="true">
+    <div className="aq-where"><S className="h-9 w-72 max-w-full !rounded-full" /></div>
+    <div className="aq-read">
+      <div className="flex items-center gap-4"><S className="h-14 w-14 shrink-0 !rounded-full" /><div className="flex-1"><S className="h-6 w-40" /><S className="mt-2 h-4 w-3/5" /></div></div>
+      <div><S className="h-5 w-11/12" />{["w-3/4", "w-4/5", "w-2/3"].map((w) => <S key={w} className={`mt-3 h-4 ${w}`} />)}</div>
+      <div className="aq-marks">{[1, 2, 3, 4].map((i) => <S key={i} className="h-3" />)}</div>
+      <S className="h-5 w-56" />
+    </div>
+    <div className="aq-picks">{SIGNS.map((g) => <S key={g} className="grid h-11 place-items-center !rounded-xl text-xl">{g}</S>)}</div>
+  </div>
+);
+
 /** Today's panchang: the Sun on its way from sunrise to sunset, and the five facts under it. */
 export function DayWait() {
   return (

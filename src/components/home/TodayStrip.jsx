@@ -5,20 +5,15 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { PlacePicker } from "../../tools/calendar/calendar-tools.jsx";
-import { PLACES, defaultPlaceFor } from "@/lib/qubit/calendars.js";
+import { pickPlace, usePlace } from "./use-place.js";
 import { clock, localParts, when } from "@/lib/qubit/ephem.js";
 import { WEEKDAY, panchangDay } from "@/lib/qubit/panchang-day.js";
 
-const KEY = "qt-place", MONTHS = "January February March April May June July August September October November December".split(" ");
-const saved = () => {
-  try { const p = JSON.parse(localStorage.getItem(KEY)); if (p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && p.tz) return p; } catch { /* nothing kept */ }
-  try { return defaultPlaceFor(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { return PLACES[0]; }
-};
+const MONTHS = "January February March April May June July August September October November December".split(" ");
 
-export default function TodayStrip() {
-  const [at, setAt] = useState(saved), [now, setNow] = useState(() => new Date()), [picking, setPicking] = useState(false);
+export default function TodayStrip({ guess }) {
+  const { at } = usePlace(guess), [now, setNow] = useState(() => new Date()), [picking, setPicking] = useState(false);
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
-  const place = (p) => { setAt(p); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* not kept */ } };
   const tz = at.tz, lp = localParts(now, tz), day = `${lp.y}-${lp.m}-${lp.d}`;
   const p = useMemo(() => { const [y, m, d] = day.split("-").map(Number); try { return panchangDay({ y, m, d }, at); } catch { return null; } }, [day, at]);
   const name = (at.name || "your place").split(",")[0];
@@ -27,7 +22,7 @@ export default function TodayStrip() {
   const pct = (t) => Math.min(100, Math.max(0, ((t - p.rise) / (p.set - p.rise)) * 100));
   const up = p && now >= p.rise && now <= p.set;
   // Near the poles there are days without a sunrise, so there is no such day to draw.
-  if (!p || !p.rise || !p.set) return <div><p className="text-muted">The Sun does not rise and set in {name} today, so there is no panchang to show. Pick another place.</p><div className="mt-4 max-w-xl"><PlacePicker place={at} onChange={place} /></div></div>;
+  if (!p || !p.rise || !p.set) return <div><p className="text-muted">The Sun does not rise and set in {name} today, so there is no panchang to show. Pick another place.</p><div className="mt-4 max-w-xl"><PlacePicker place={at} onChange={pickPlace} /></div></div>;
   const tithi = cur(p.tithi), nak = cur(p.nakshatra), chog = p.choghadiya.find((s) => now >= s.from && now < s.to);
   const marks = [["Rahu Kaal", p.rahu, "bad"], ...(p.wd === 3 ? [] : [["Abhijit", p.abhijit, "good"]])];
   return (
@@ -36,7 +31,7 @@ export default function TodayStrip() {
         <h2 id="today-h" className="aq-h2">{WEEKDAY[p.wd]}, {lp.d} {MONTHS[lp.m - 1]} in {name}</h2>
         <button type="button" className="qt-link min-h-10" aria-expanded={picking} onClick={() => setPicking(!picking)}>{picking ? "Done" : "Change place"}</button>
       </div>
-      {picking && <div className="mt-3 max-w-xl"><PlacePicker place={at} onChange={place} /></div>}
+      {picking && <div className="mt-3 max-w-xl"><PlacePicker place={at} onChange={pickPlace} /></div>}
       <div className="aq-day" role="img" aria-label={`Sunrise ${clock(p.rise, tz)}, sunset ${clock(p.set, tz)}. ${marks.map(([l, r]) => `${l} ${clock(r.from, tz)} to ${clock(r.to, tz)}`).join(". ")}.`}>
         <div className="aq-day-line">
           {marks.map(([l, r, kind]) => <span key={l} data-kind={kind} data-last={pct(r.to) > 99.5 || undefined} style={{ left: `${pct(r.from)}%`, width: `${pct(r.to) - pct(r.from)}%` }} />)}

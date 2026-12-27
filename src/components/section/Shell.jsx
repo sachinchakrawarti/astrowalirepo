@@ -18,7 +18,7 @@ export default async function Shell({ children }) {
     <SiteProvider value={forBrowser(site)}>
       <a href="#main-content" className="skip-link">Skip to content</a>
       {note.on && seen !== noteId(note) && <SiteNotice key={noteId(note)} note={note} id={noteId(note)} />}
-      <Suspense fallback={<div className="h-16 border-b border-[var(--line)]" />}>
+      <Suspense fallback={<div className="h-[var(--qt-nav-h)] border-b border-[var(--line)]" />}>
         <SiteHeader mainHref={BQ_HOME} prefs={{ theme, themes: THEMES }} />
       </Suspense>
       <main id="main-content" className="min-w-0 flex-1">{children}</main>

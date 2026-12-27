@@ -79,12 +79,21 @@
 .qt-jump .qt-chip { flex: none; }
 @media (min-width: 640px) { .qt-jump { flex-wrap: wrap; overflow: visible; } }
 
-/* The header: a group's button. The groups share the free width evenly, so the gaps between them stay clear. The bar marks the open group, or the one this page belongs to. */
+/* The header: a link or button of its second row. The bar marks the open menu, or the kind this page belongs to. */
 .qt-tab { position: relative; padding-inline: .3rem; color: var(--muted); font-size: .92rem; font-weight: 600; white-space: nowrap; }
 .qt-tab:hover, .qt-tab[data-here], .qt-tab[aria-expanded="true"] { color: var(--fg); }
 .qt-tab::after { content: ""; position: absolute; inset-inline: .3rem; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--qt-accent); transform: scaleX(0); transition: transform .18s var(--ease-out); }
 .qt-tab[data-here]::after, .qt-tab[aria-expanded="true"]::after { transform: scaleX(1); }
 .qt-tab:focus-visible { outline-offset: -4px; }
+/* The second row: links that slide sideways when they do not fit, with a soft edge where more of them wait. */
+.qt-row2 { position: relative; display: flex; flex: 0 1 auto; gap: 1.25rem; min-width: 0; overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.qt-row2::-webkit-scrollbar { display: none; }
+@media (min-width: 640px) { .qt-row2 { gap: 1.75rem; } }
+@media (max-width: 859px) { .qt-row2 { mask-image: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent); padding-inline-end: 1.5rem; } }
+.qt-row2 .qt-tab, #qt-more { display: inline-flex; flex: none; align-items: center; gap: .4rem; }
+.qt-row2 .qt-tab::after, #qt-more::after { bottom: 0; }
+.qt-tab[aria-current] { color: var(--fg); }
+.qt-tab[aria-current]::after { transform: scaleX(1); }
 
 /* The menu drawer and the search that open over the page. */
 .qt-drawer, .qt-finder { color: var(--fg); }
@@ -149,7 +158,7 @@
 
 /* Header that slides away while scrolling down and returns on any scroll up (ToolsHeader). --qt-nav-h is the header's
    height; sticky asides follow it up when it hides. */
-:root { --qt-nav-h: 65px; }
+:root { --qt-nav-h: 110px; }
 html.qt-nav-hidden { --qt-nav-h: 0px; }
 .qt-nav { transition: transform .28s var(--ease-out, cubic-bezier(.2,.8,.2,1)), box-shadow .2s; will-change: transform; }
 .qt-nav.qt-nav-off { transform: translateY(-100%); box-shadow: none; }

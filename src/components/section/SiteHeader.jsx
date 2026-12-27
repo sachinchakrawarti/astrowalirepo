@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon";
@@ -9,16 +9,16 @@ import AccountButton from "@/components/account/AccountButton";
 import PrefsMenu from "@/components/layout/PrefsMenu";
 import ToolSearch from "@/components/site/ToolSearch";
 import { catLook } from "@/components/site/look";
-import { useAllTools } from "@/components/site/use-all-tools";
 import { useSite } from "@/components/site/site-context";
 import { BrandMark } from "@/components/Logo";
 import { countIn } from "@/lib/qubit-tools-tally.js";
-import { CAT_GROUPS as groups } from "@/lib/qubit-tools-groups.js";
+import { CAT_GROUPS as groups, MORE_GROUPS, NAV_KINDS } from "@/lib/qubit-tools-groups.js";
 import { useHere } from "@/components/site/use-section";
 
-// The site's header: one bar. On a wide screen the groups of tools sit in it and each opens a panel with its kinds
-// and their first tools. On anything narrower one Menu button opens the same groups in a drawer. Search opens over the
-// page; on a wide screen the home page leaves the button out, since its own large search is right there.
+// The site's header: two rows. The first has the logo with the app menu, the search, the look and the account. The second
+// has the main kinds as plain links, on every screen, and the rest under More.
+// --qt-nav-h in astroqubit.css is the height of both. On narrow screens a Menu button opens every kind in a drawer. Search opens over the
+// page.
 // The background is solid on purpose: a backdrop filter would trap the fixed preferences drawer.
 
 /** A native modal dialog: the browser keeps the focus inside, closes it on Escape and gives the focus back. */
@@ -40,19 +40,20 @@ function Sheet({ open, onClose, label, className, children }) {
 export default function SiteHeader({ mainHref, prefs }) {
   const pathname = usePathname() || "";
   const query = useSearchParams()?.toString() || "";
-  const { cat: hereCat, group: hereGroup, atHome } = useHere(); // the home page carries its own large search
+  const { cat: hereCat, group: hereGroup, atHome } = useHere();
   const [apps, setApps] = useState(false);
-  const [group, setGroup] = useState(""); // the group whose panel is open
+  const [more, setMore] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [finding, setFinding] = useState(false);
   const headerRef = useRef(null);
   const appBox = useRef(null);
-  useEffect(() => { setGroup(""); setDrawer(false); setFinding(false); setApps(false); }, [pathname, query]);
+  const row = useRef(null); // the links of the second row, which slide sideways on a phone
+  useEffect(() => { setMore(false); setDrawer(false); setFinding(false); setApps(false); }, [pathname, query]);
 
   // Scrolling down slides the header out of the way; any scroll back up brings it back. It stays put near the top,
   // while a menu is open, and while something in it has the focus.
   const [hidden, setHidden] = useState(false);
-  const holdOpen = apps || !!group || drawer || finding;
+  const holdOpen = apps || more || drawer || finding;
   useEffect(() => {
     let last = window.scrollY, travel = 0, frame = 0;
     const update = () => {
@@ -77,43 +78,41 @@ export default function SiteHeader({ mainHref, prefs }) {
 
   // A panel closes on a click elsewhere, on Escape (the focus goes back to its button) and when the focus moves on.
   useEffect(() => {
-    if (!apps && !group) return undefined;
+    if (!apps && !more) return undefined;
     const away = (e) => {
       if (apps && !appBox.current?.contains(e.target)) setApps(false);
-      if (group && !e.target.closest?.("[data-qt-menu]")) setGroup("");
+      if (more && !e.target.closest?.("[data-qt-menu]")) setMore(false);
     };
     const esc = (e) => {
       if (e.key !== "Escape") return;
-      if (group) document.getElementById(`qt-group-${group}`)?.focus();
-      setApps(false); setGroup("");
+      if (more) document.getElementById("qt-more")?.focus();
+      setApps(false); setMore(false);
     };
     document.addEventListener("mousedown", away);
     document.addEventListener("touchstart", away);
     document.addEventListener("focusin", away);
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("touchstart", away); document.removeEventListener("focusin", away); document.removeEventListener("keydown", esc); };
-  }, [apps, group]);
-  // "/" opens the search anywhere but on the home page, where the page's own search takes it.
+  }, [apps, more]);
+  // "/" opens the search anywhere.
   useEffect(() => {
-    if (atHome) return undefined;
     const keys = (e) => {
       const typing = /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable;
       if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); setFinding(true); }
     };
     document.addEventListener("keydown", keys);
     return () => document.removeEventListener("keydown", keys);
-  }, [atHome]);
+  }, []);
 
   const { offIn } = useSite();
   const total = (id) => countIn(id) - (offIn[id] || 0);
-  const [tools] = useAllTools(!!group); // some kinds hold only calculators, so the full list is fetched when a panel opens
   const last = pathname.split("/").filter(Boolean).at(-1);
-  const open = groups.find((g) => g.id === group);
-  const firstTools = useMemo(() => {
-    const m = {};
-    for (const t of tools) { const l = (m[t.cat] ??= []); if (l.length < 4) l.push(t); }
-    return m;
-  }, [tools]);
+  const inMore = MORE_GROUPS.some((g) => g.cats.some((c) => c.id === hereCat));
+  // On a phone, bring the link of this page into sight. Only the row itself moves, never the page.
+  useEffect(() => {
+    const box = row.current, here = box?.querySelector("[aria-current]");
+    if (here) box.scrollLeft = here.offsetLeft - (box.clientWidth - here.offsetWidth) / 2;
+  }, [hereCat, atHome]);
   const round = "grid h-11 w-11 shrink-0 place-items-center rounded-full text-[var(--fg)] hover:bg-[var(--surface-2)]";
 
   return (
@@ -133,42 +132,47 @@ export default function SiteHeader({ mainHref, prefs }) {
           {apps && <AppMenu current="astroqubit" onClose={() => setApps(false)} className="animate-pop top-[calc(100%+10px)]" hrefs={{ books: mainHref, astroqubit: "/" }} />}
         </div>
 
-        <nav data-qt-menu aria-label="Kinds of tool" className="mx-8 hidden h-full min-w-0 flex-1 items-stretch gap-8 lg:flex">
-          {groups.map((g) => (
-            <button key={g.id} id={`qt-group-${g.id}`} type="button" onClick={() => { setApps(false); setGroup(group === g.id ? "" : g.id); }}
-              aria-expanded={group === g.id} aria-controls={group === g.id ? "qt-group-panel" : undefined} data-here={(!group && hereGroup === g.id) || undefined} aria-label={g.tab && g.label} className="qt-tab">
-              {g.tab || g.label}
-            </button>
-          ))}
-        </nav>
-
         <div className="ms-auto flex shrink-0 items-center gap-1">
-          <button type="button" onClick={() => setFinding(true)} aria-haspopup="dialog" aria-label="Search tools" title={atHome ? "Search" : "Search ( / )"} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-2)] ${atHome ? "lg:hidden" : ""}`}><Icon name="search" size={18} /></button>
+          <button type="button" onClick={() => setFinding(true)} aria-haspopup="dialog" aria-label="Search tools" title="Search ( / )" className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-2)]`}><Icon name="search" size={18} /></button>
           {prefs && <PrefsMenu lang="en" theme={prefs.theme} themes={prefs.themes} appPath="/astroqubit" />}
           <AccountButton />
         </div>
       </div>
 
-      {open && (
-        <div id="qt-group-panel" data-qt-menu role="region" aria-label={open.label} className="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-b border-[var(--line)] bg-[var(--bg)] shadow-2xl lg:block">
-          <div className="container-bq grid grid-cols-5 gap-x-6 gap-y-8 py-8">
-            {open.cats.map((c) => {
-              const l = catLook(c.id);
-              return (
-                <section key={c.id} className="min-w-0">
-                  <Link href={`/${c.id}`} prefetch={false} aria-current={hereCat === c.id ? "page" : undefined} className="group flex items-center gap-2.5 font-bold text-[var(--fg)]">
-                    <span aria-hidden className="qt-cat-icon" style={{ "--tone": l.tone }}><Icon name={l.icon} size={18} /></span>
-                    <span className="min-w-0 leading-tight group-hover:underline">{c.label}</span>
-                  </Link>
-                  <ul className="mt-2">
-                    {(firstTools[c.id] || []).map((t) => (
-                      <li key={t.id}><Link href={`/${t.id}`} prefetch={false} aria-current={last === t.id ? "page" : undefined} className="block truncate py-1 text-sm text-[var(--muted)] hover:text-[var(--fg)] aria-[current=page]:font-bold aria-[current=page]:text-[var(--fg)]">{t.name}</Link></li>
-                    ))}
-                    {total(c.id) > 4 && <li><Link href={`/${c.id}`} prefetch={false} className="qt-link inline-block py-1 text-sm">All {total(c.id)} <span className="sr-only">{c.label}</span></Link></li>}
-                  </ul>
-                </section>
-              );
-            })}
+      <div className="border-t border-[var(--line)]">
+        <div className="container-bq flex h-11 items-stretch gap-3 sm:gap-6">
+          <nav ref={row} aria-label="Main sections" className="qt-row2">
+            <Link href="/" prefetch={false} aria-current={atHome ? "page" : undefined} className="qt-tab"><Icon name="home" size={16} />Home</Link>
+            {NAV_KINDS.map(([id, label]) => <Link key={id} href={`/${id}`} prefetch={false} aria-current={hereCat === id ? (last === id ? "page" : "true") : undefined} className="qt-tab">{label}</Link>)}
+          </nav>
+          <button id="qt-more" data-qt-menu type="button" onClick={() => { setApps(false); setMore(!more); }}
+            aria-expanded={more} aria-controls={more ? "qt-more-panel" : undefined} data-here={(!more && inMore) || undefined} className="qt-tab shrink-0">
+            More<Icon name="chevronDown" size={14} className={`transition-transform ${more ? "rotate-180" : ""}`} />
+          </button>
+        </div>
+      </div>
+
+      {more && (
+        <div id="qt-more-panel" data-qt-menu role="region" aria-label="More kinds of tool" className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--qt-nav-h)-1rem)] overflow-y-auto overscroll-contain border-b border-[var(--line)] bg-[var(--bg)] shadow-2xl">
+          <div className="container-bq grid gap-x-6 gap-y-6 py-6 sm:grid-cols-2 lg:grid-cols-4">
+            {MORE_GROUPS.map((g) => (
+              <section key={g.id} aria-labelledby={`more-${g.id}`} className="min-w-0">
+                <p id={`more-${g.id}`} className="px-2 text-sm font-bold text-[var(--muted)]">{g.label}</p>
+                <ul className="mt-1">
+                  {g.cats.map((c) => {
+                    const l = catLook(c.id);
+                    return (
+                      <li key={c.id}>
+                        <Link href={`/${c.id}`} prefetch={false} aria-current={hereCat === c.id ? "page" : undefined} className="qt-row">
+                          <span aria-hidden className="qt-cat-icon" style={{ "--tone": l.tone }}><Icon name={l.icon} size={18} /></span>
+                          <span className="min-w-0 flex-1">{c.label}</span><span className="text-sm tabular-nums text-[var(--muted)]">{total(c.id)}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
           </div>
         </div>
       )}

@@ -88,7 +88,7 @@ function Pending() {
       {pending.switching ? (
         <div className="nav-pending al-full"><AppLoader app={pending.app} name /></div>
       ) : (
-        <div className={`nav-pending fixed inset-x-0 bottom-0 top-0 z-[39] overflow-hidden bg-[var(--bg)] pt-16 ${pending.rail ? "lg:start-16 lg:z-[45]" : ""}`} aria-hidden>
+        <div className={`nav-pending fixed inset-x-0 bottom-0 top-0 z-[39] overflow-hidden bg-[var(--bg)] pt-[var(--qt-nav-h,4rem)] ${pending.rail ? "lg:start-16 lg:z-[45]" : ""}`} aria-hidden>
           <SkeletonFor kind={pending.kind} />
         </div>
       )}

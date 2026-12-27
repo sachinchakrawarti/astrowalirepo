@@ -1,6 +1,6 @@
 "use client";
 
-// The line of pinned and last used tools under the home page's search. RecordRecent (on a tool's page) fills the second.
+// The line of pinned and last used tools on the home page. RecordRecent (on a tool's page) fills the second.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useFavs } from "@/lib/favs";
@@ -39,13 +39,13 @@ export default function Workbench() {
   const used = recent.map((id) => byId.get(id)).filter((t) => t && !pinned.includes(t));
   if (!pinned.length && !used.length) return null;
   const line = (label, items) => items.length > 0 && (
-    <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+    <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
       <span className="text-[var(--muted)]">{label}</span>
       {items.map((t) => <Link key={t.id} href={`/${t.id}`} prefetch={false} className="qt-link inline-flex min-h-8 items-center">{t.name}</Link>)}
     </p>
   );
   return (
-    <nav className="mt-5 grid gap-1 text-sm" aria-label="Your tools">
+    <nav className="mt-8 grid gap-1 text-sm" aria-label="Your tools">
       {line("Pinned", pinned.slice(0, 8))}
       {line("Used last", used.slice(0, 6))}
     </nav>

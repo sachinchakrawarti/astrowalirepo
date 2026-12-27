@@ -1,6 +1,6 @@
 // Loading placeholders shaped like the page that is about to appear, so a click feels answered at once (used by
 // NavPending). They sit on the same layout classes as the real pages, so little moves when the page takes their place.
-import { DayWait, RowsWait, S, SignDot, SkyWait, ToolWait } from "@/components/AstroSkeleton";
+import { DayWait, MyDayWait, RowsWait, S, SignDot, SkyWait, ToolWait } from "@/components/AstroSkeleton";
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 import "@/app/home.css"; // the home page may not have been open yet
 
@@ -12,9 +12,8 @@ function HomeSkeleton() {
       <div className="aq-night">
         <div className="container-bq aq-hero">
           <div className="min-w-0">
-            <S className="h-10 sm:h-14" /><S className="mt-3 h-10 w-3/5 sm:h-14" />
-            <S className="mt-6 h-5 w-full max-w-lg" /><S className="mt-2 h-5 w-2/3 max-w-sm" />
-            <S className="mt-7 h-14 !rounded-2xl sm:h-16" />
+            <S className="h-9 w-4/5 sm:h-11" />
+            <MyDayWait />
           </div>
           <div className="aq-wheel aq-wheel-wait"><SkyWait /></div>
         </div>
@@ -22,8 +21,6 @@ function HomeSkeleton() {
       <div className="container-bq pt-10 sm:pt-12">
         <S className="my-1.5 h-7 w-72 max-w-full" />
         <DayWait />
-        <S className="mt-14 h-7 w-64 max-w-full" />
-        <div className="aq-signs">{times(12, (i) => <S key={i} className="grid h-24 place-items-center !rounded-[14px]"><SignDot i={i} /></S>)}</div>
       </div>
     </div>
   );
